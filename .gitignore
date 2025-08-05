@@ -1,0 +1,7 @@
+# /AttacksonVPC/.gitignore
+
+# Ignore local parameter files that might contain secrets
+*.local.json
+
+# Ignore Azure CLI/PowerShell state files
+.azure/
