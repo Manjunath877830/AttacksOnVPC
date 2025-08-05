@@ -26,9 +26,12 @@ This directory is for helper scripts, such as deployment wrappers.
     echo "Deploying Bicep template for environment: $ENVIRONMENT"
     az deployment group create \
       --resource-group "$RESOURCE_GROUP" \
-      --template-file ../infra/main.bicep \
-      --parameters "../infra/parameters/${ENVIRONMENT}.parameters.json"
+      --template-file ../main.bicep \
+      --parameters ../parameters/${ENVIRONMENT}.parameters.json
       
     echo "Deployment complete."
-    ```
 
+    echo
+    echo "Running validation tests..."
+    ./test.sh "$ENVIRONMENT"
+    
